@@ -1,7 +1,7 @@
 import cv2
 
 cap = cv2.VideoCapture(0)
-
+rotstate = 0
 if not cap.isOpened():
     print("there was a problem trying to open the main webcam ")
     exit()
@@ -14,15 +14,24 @@ while True:
     #check that the we can recieve frames
     #the video was flipped to i flipped it gain to fix it 
     frame = cv2.flip(frame, 1)
-
+    if rotstate == 1:
+        frame = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE)
+    elif rotstate == 2:
+        frame = cv2.rotate(frame, cv2.ROTATE_180)
+    elif rotstate == 3:
+        frame = cv2.rotate(frame, cv2.ROTATE_90_COUNTERCLOCKWISE)
     if not check:
         print("can not recieve any frames")
         break
     #show the image 
     cv2.imshow('webcam feed', frame)
-    #wait for 1 milli second then check if the q button was pressed or not 
-    if cv2.waitKey(1) & 0xFF == ord('q'):
+    #wait for 1 milli second for a keypress
+    key = cv2.waitKey(1) & 0xFF
+
+    if key == ord('q'):
         break
+    elif key == ord('r'):
+        rotstate = ((rotstate + 1) % 4)
 
 #the release stops the video feed 
 cap.release()
