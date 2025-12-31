@@ -1,0 +1,2 @@
+you must have 
+numpy, opencv installed 

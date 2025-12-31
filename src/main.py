@@ -9,7 +9,7 @@ path = "assets/results"
 cap = cv2.VideoCapture(0)
 # Verify if the camera opened successfully
 if not cap.isOpened():
-    print("can not open the main webcam.")
+    print("can not open the main webcam")
     exit()
 #declare mutliple state variables 
 rotstate = 0   
